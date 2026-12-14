@@ -1,16 +1,3 @@
-Yes—you can add a smooth 1-second volume fade-in when a song starts or resumes, and a 1-second fade-out when you pause, skip, or when a song approaches its end.
-
-### Important Note for Mobile (iPhone/iPad)
-
-On desktop browsers and Android, adjusting `audio.volume` smoothly creates a true 1-second fade. On iOS Safari (iPhone/iPad), Apple locks `audio.volume` to hardware volume buttons, so the code below automatically detects if the browser allows volume fading—if it does, it fades smoothly over 1 second; if it's an iPhone, it plays/pauses cleanly without breaking anything.
-
-### Complete Copy-Paste `index.html` (With 1-Second Fade In & Out)
-
-1. Open **`index.html`** in your `1st-month-chelle` GitHub repository and click the **pencil icon (Edit this file)**.
-2. Press **`Ctrl + A`** to select everything, paste the complete code below, and click **Commit changes**.
-3. Wait ~60 seconds for the green checkmark in **Actions**, then hard-refresh (`Ctrl + Shift + R`) `[https://proffesorosabel.github.io/1st-month-chelle/](https://proffesorosabel.github.io/1st-month-chelle/)`.
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -735,5 +722,3 @@ On desktop browsers and Android, adjusting `audio.volume` smoothly creates a tru
   </script>
 </body>
 </html>
-
-```
