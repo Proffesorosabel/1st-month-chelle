@@ -44,7 +44,6 @@
       position: relative;
     }
 
-    /* Classic Japanese OBI / Header Strip */
     .top-header {
       display: flex;
       justify-content: space-between;
@@ -71,7 +70,7 @@
       letter-spacing: 0.05em;
     }
 
-    /* Spinning Bare-Silver CD Stage */
+    /* Spinning Apple CD Stage */
     .disc-stage {
       padding: 26px 16px 20px;
       display: flex;
@@ -83,11 +82,11 @@
     }
 
     .cd-wrapper {
-      width: 238px;
-      height: 238px;
+      width: 242px;
+      height: 242px;
       border-radius: 50%;
       padding: 4px;
-      background: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.8);
       box-shadow:
         0 10px 25px rgba(0, 0, 0, 0.16),
         inset 0 0 0 1px rgba(0, 0, 0, 0.15);
@@ -99,22 +98,9 @@
       height: 100%;
       border-radius: 50%;
       position: relative;
-      background:
-        conic-gradient(
-          from 35deg,
-          #d7d9dd 0deg,
-          #ffffff 28deg,
-          #b8c6db 52deg,
-          #f5e6e8 74deg,
-          #d1d3d8 105deg,
-          #ffffff 145deg,
-          #c9d6df 180deg,
-          #e8dfd5 215deg,
-          #ffffff 255deg,
-          #bfc7d6 295deg,
-          #d7d9dd 360deg
-        );
-      border: 1px solid #9e9e9e;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1.5px solid #9e9e9e;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -132,91 +118,27 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Outer silver ring & inner clear hub */
-    .cd-disc::before {
-      content: "";
-      position: absolute;
-      inset: 7px;
-      border-radius: 50%;
-      border: 1px solid rgba(20, 20, 20, 0.35);
+    /* Zooms into the circle inside CD front Only.png */
+    .apple-art {
+      width: 178%;
+      height: 178%;
+      object-fit: cover;
+      object-position: 49% 50%;
       pointer-events: none;
     }
 
-    .cd-hub-clear {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: rgba(235, 234, 228, 0.85);
-      border: 1.5px solid #8f8e89;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.2);
-      z-index: 3;
-    }
-
+    /* Center spindle hole */
     .cd-hub-hole {
-      width: 28px;
-      height: 28px;
+      position: absolute;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: var(--paper);
       border: 1.5px solid #7d7c77;
       box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+      z-index: 4;
     }
 
-    /* Printed Black Ink Typography on Silver Surface */
-    .disc-text-top {
-      position: absolute;
-      top: 24px;
-      text-align: center;
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #151515;
-    }
-
-    .disc-text-top span {
-      display: block;
-      font-size: 7px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      margin-top: 2px;
-    }
-
-    .disc-text-bottom {
-      position: absolute;
-      bottom: 22px;
-      text-align: center;
-      font-size: 8px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #151515;
-      line-height: 1.35;
-    }
-
-    .disc-text-left {
-      position: absolute;
-      left: 15px;
-      font-size: 7px;
-      font-weight: 700;
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      letter-spacing: 0.08em;
-      color: #151515;
-    }
-
-    .disc-text-right {
-      position: absolute;
-      right: 15px;
-      font-size: 7px;
-      font-weight: 700;
-      writing-mode: vertical-rl;
-      letter-spacing: 0.08em;
-      color: #151515;
-    }
-
-    /* Now Playing & Controls */
     .now-playing {
       padding: 16px 18px 14px;
       text-align: center;
@@ -245,7 +167,6 @@
       font-weight: 500;
     }
 
-    /* Progress Bar */
     .progress-area {
       margin-top: 14px;
     }
@@ -278,7 +199,6 @@
       margin-top: 5px;
     }
 
-    /* Transport Buttons */
     .controls {
       display: flex;
       justify-content: center;
@@ -320,7 +240,6 @@
       opacity: 0.85;
     }
 
-    /* Tabs: Tracklist vs Liner Notes */
     .tabs {
       display: flex;
       border-bottom: 1.5px solid var(--ink);
@@ -346,7 +265,6 @@
       box-shadow: inset 0 -2px 0 var(--ink);
     }
 
-    /* Tracklist */
     .tracklist {
       list-style: none;
       max-height: 330px;
@@ -409,7 +327,6 @@
       margin-left: 8px;
     }
 
-    /* Liner Notes Panel */
     .liner-notes {
       display: none;
       padding: 18px 18px 22px;
@@ -468,19 +385,8 @@
     <div class="disc-stage">
       <div class="cd-wrapper">
         <div class="cd-disc" id="cdDisc">
-          <div class="disc-text-top">
-            1ST MONTH HEHE
-            <span>FOR MY CHELLE</span>
-          </div>
-          <div class="disc-text-left">COMPACT DISC DIGITAL AUDIO</div>
-          <div class="disc-text-right">PRODUCED BY ELIJAH OSABEL</div>
-          <div class="cd-hub-clear">
-            <div class="cd-hub-hole"></div>
-          </div>
-          <div class="disc-text-bottom">
-            ALL VOCAL ARRANGEMENTS &amp; CURATION<br />
-            BY ELIJAH OSABEL • QUEZON CITY
-          </div>
+          <img src="CD front Only.png" alt="Apple CD Disc" class="apple-art" />
+          <div class="cd-hub-hole"></div>
         </div>
       </div>
     </div>
@@ -536,19 +442,17 @@
   <audio id="audioPlayer" preload="metadata"></audio>
 
   <script>
-    // Rename your 10 audio files to match these exact filenames (01.mp3 ... 10.mp3)
-    // OR update the "file" values below to match your exact filenames!
     const tracks = [
-      { num: "01", title: "I Love You Chelle (Interlude)", artist: "Elijah Osabel", file: "01.mp3" },
-      { num: "02", title: "I Only Have Eyes for You", artist: "Elijah Osabel", file: "02.mp3" },
-      { num: "03", title: "How Sweet It Is (To Be Loved by You)", artist: "James Taylor", file: "03.mp3" },
-      { num: "04", title: "My Love", artist: "Paul McCartney & Wings", file: "04.mp3" },
-      { num: "05", title: "Make It With You", artist: "Bread", file: "05.mp3" },
-      { num: "06", title: "Water Color ('83 Version)", artist: "Eiichi Ohtaki", file: "06.mp3" },
-      { num: "07", title: "Fragile", artist: "Tatsuro Yamashita", file: "07.mp3" },
-      { num: "08", title: "Superstar Ng Buhay Ko", artist: "Cinderella", file: "08.mp3" },
-      { num: "09", title: "Pagsamo", artist: "Arthur Nery", file: "09.mp3" },
-      { num: "10", title: "Isa Lang", artist: "Arthur Nery", file: "10.mp3" }
+      { num: "01", title: "I Love You Chelle (Interlude)", artist: "Elijah Osabel", file: "Mp3/I love you.mp3" },
+      { num: "02", title: "I Only Have Eyes for You", artist: "Elijah Osabel", file: "Mp3/I only have eyes for you.mp3" },
+      { num: "03", title: "How Sweet It Is (To Be Loved by You)", artist: "James Taylor", file: "Mp3/How Sweet It Is (To Be Loved by You).mp3" },
+      { num: "04", title: "My Love", artist: "Paul McCartney & Wings", file: "Mp3/My Love.mp3" },
+      { num: "05", title: "Make It With You", artist: "Bread", file: "Mp3/Make It with You.mp3" },
+      { num: "06", title: "Water Color ('83 Version)", artist: "Eiichi Ohtaki", file: "Mp3/Water Color.mp3" },
+      { num: "07", title: "Fragile", artist: "Tatsuro Yamashita", file: "Mp3/Fragile.mp3" },
+      { num: "08", title: "Superstar Ng Buhay Ko", artist: "Cinderella", file: "Mp3/Superstar Ng Buhay Ko.mp3" },
+      { num: "09", title: "Pagsamo", artist: "Arthur Nery", file: "Mp3/Pagsamo.mp3" },
+      { num: "10", title: "Isa Lang", artist: "Arthur Nery", file: "Mp3/Isa_Lang.mp3" }
     ];
 
     const audio = document.getElementById("audioPlayer");
@@ -596,7 +500,7 @@
     function loadTrack(index, autoplay = false) {
       currentIndex = index;
       const track = tracks[currentIndex];
-      audio.src = track.file;
+      audio.src = encodeURI(track.file);
       trackKickerEl.textContent = `TRACK ${track.num} / 10`;
       trackTitleEl.textContent = track.title;
       trackArtistEl.textContent = track.artist;
@@ -678,7 +582,6 @@
       navigator.mediaSession.setActionHandler("nexttrack", () => nextBtn.click());
     }
 
-    // Tabs toggle
     const tabTracks = document.getElementById("tabTracks");
     const tabNotes = document.getElementById("tabNotes");
     const linerNotes = document.getElementById("linerNotes");
