@@ -438,17 +438,17 @@
   <audio id="audioPlayer" preload="metadata"></audio>
 
   <script>
-    const tracks = [
-      { num: "01", title: "I Love You Chelle (Interlude)", artist: "Elijah Osabel", file: "I love you.mp3" },
-      { num: "02", title: "I Only Have Eyes for You", artist: "Elijah Osabel", file: "I only have eyes for you (Export w Vocal).mp3" },
-      { num: "03", title: "How Sweet It Is (To Be Loved by You)", artist: "James Taylor", file: "How Sweet It Is (To Be Loved_by You).mp3" },
-      { num: "04", title: "My Love", artist: "Paul McCartney & Wings", file: "My Love.mp3" },
-      { num: "05", title: "Make It With You", artist: "Bread", file: "Make It with You.mp3" },
-      { num: "06", title: "Water Color ('83 Version)", artist: "Eiichi Ohtaki", file: "Water Color.mp3" },
-      { num: "07", title: "Fragile", artist: "Tatsuro Yamashita", file: "Fragile.mp3" },
-      { num: "08", title: "Superstar Ng Buhay Ko", artist: "Cinderella", file: "Superstar Ng Buhay Ko.mp3" },
-      { num: "09", title: "Pagsamo", artist: "Arthur Nery", file: "Pagsamo.mp3" },
-      { num: "10", title: "Isa Lang", artist: "Arthur Nery", file: "Isa Lang.mp3" }
+const tracks = [
+      { num: "01", title: "I Love You Chelle (Interlude)", artist: "Elijah Osabel", files: ["Mp3/I love you.mp3", "I love you.mp3"] },
+      { num: "02", title: "I Only Have Eyes for You", artist: "Elijah Osabel", files: ["Mp3/I only have eyes for you (Export w Vocal).mp3", "I only have eyes for you (Export w Vocal).mp3", "Mp3/I only have eyes for you.mp3"] },
+      { num: "03", title: "How Sweet It Is (To Be Loved by You)", artist: "James Taylor", files: ["Mp3/How Sweet It Is (To Be Loved_by You).mp3", "How Sweet It Is (To Be Loved_by You).mp3", "Mp3/How Sweet It Is (To Be Loved by You).mp3"] },
+      { num: "04", title: "My Love", artist: "Paul McCartney & Wings", files: ["Mp3/My Love.mp3", "My Love.mp3"] },
+      { num: "05", title: "Make It With You", artist: "Bread", files: ["Mp3/Make It with You.mp3", "Make It with You.mp3"] },
+      { num: "06", title: "Water Color ('83 Version)", artist: "Eiichi Ohtaki", files: ["Mp3/Water Color.mp3", "Water Color.mp3"] },
+      { num: "07", title: "Fragile", artist: "Tatsuro Yamashita", files: ["Mp3/Fragile.mp3", "Fragile.mp3"] },
+      { num: "08", title: "Superstar Ng Buhay Ko", artist: "Cinderella", files: ["Mp3/Superstar Ng Buhay Ko.mp3", "Superstar Ng Buhay Ko.mp3"] },
+      { num: "09", title: "Pagsamo", artist: "Arthur Nery", files: ["Mp3/Pagsamo.mp3", "Pagsamo.mp3"] },
+      { num: "10", title: "Isa Lang", artist: "Arthur Nery", files: ["Mp3/Isa Lang.mp3", "Isa Lang.mp3", "Mp3/Isa_Lang.mp3"] }
     ];
 
     const audio = document.getElementById("audioPlayer");
@@ -465,6 +465,8 @@
     const tracklistEl = document.getElementById("tracklist");
 
     let currentIndex = 0;
+    let fileTryIndex = 0;
+    let wantAutoplay = false;
 
     function formatTime(sec) {
       if (!isFinite(sec)) return "0:00";
@@ -495,8 +497,10 @@
 
     function loadTrack(index, autoplay = false) {
       currentIndex = index;
+      fileTryIndex = 0;
+      wantAutoplay = autoplay;
       const track = tracks[currentIndex];
-      audio.src = encodeURI(track.file);
+      audio.src = encodeURI(track.files[0]);
       trackKickerEl.textContent = `TRACK ${track.num} / 10`;
       trackTitleEl.textContent = track.title;
       trackArtistEl.textContent = track.artist;
@@ -518,10 +522,23 @@
       }
     }
 
+    audio.addEventListener("error", () => {
+      const track = tracks[currentIndex];
+      if (fileTryIndex + 1 < track.files.length) {
+        fileTryIndex++;
+        audio.src = encodeURI(track.files[fileTryIndex]);
+        if (wantAutoplay) {
+          audio.play().catch(() => {});
+        }
+      }
+    });
+
     playBtn.addEventListener("click", () => {
       if (audio.paused) {
+        wantAutoplay = true;
         audio.play();
       } else {
+        wantAutoplay = false;
         audio.pause();
       }
     });
