@@ -86,4 +86,517 @@
       height: 242px;
       border-radius: 50%;
       padding: 4px;
-      background: rgba(255, 255, 255,
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.16),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+      position: relative;
+    }
+
+    .cd-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1.5px solid #9e9e9e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spin 14s linear infinite;
+      animation-play-state: paused;
+      user-select: none;
+    }
+
+    .cd-disc.playing {
+      animation-play-state: running;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Zooms into the circle inside CD front Only.png */
+    .apple-art {
+      width: 178%;
+      height: 178%;
+      object-fit: cover;
+      object-position: 49% 50%;
+      pointer-events: none;
+    }
+
+    /* Center spindle hole */
+    .cd-hub-hole {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 1.5px solid #7d7c77;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+      z-index: 4;
+    }
+
+    .now-playing {
+      padding: 16px 18px 14px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .track-kicker {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .track-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 3px;
+    }
+
+    .track-artist {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .progress-area {
+      margin-top: 14px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 4px;
+      background: #d5d3cb;
+      border-radius: 2px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--ink);
+      cursor: pointer;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      margin-top: 12px;
+    }
+
+    .ctrl-btn {
+      background: none;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .ctrl-btn:active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .play-btn {
+      width: 52px;
+      height: 52px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 17px;
+    }
+
+    .play-btn:active {
+      opacity: 0.85;
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1.5px solid var(--ink);
+      background: #f0efe9;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      background: none;
+      border: none;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      color: var(--ink);
+      background: var(--paper);
+      box-shadow: inset 0 -2px 0 var(--ink);
+    }
+
+    .tracklist {
+      list-style: none;
+      max-height: 330px;
+      overflow-y: auto;
+    }
+
+    .track-item {
+      display: flex;
+      align-items: center;
+      padding: 11px 16px;
+      border-bottom: 1px solid #e4e2da;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .track-item:hover {
+      background: #efeee8;
+    }
+
+    .track-item.active {
+      background: #141414;
+      color: #f7f6f2;
+    }
+
+    .track-num {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      width: 28px;
+      flex-shrink: 0;
+    }
+
+    .track-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .track-meta-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-meta-artist {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .track-item.active .track-meta-artist {
+      color: #c7c5bd;
+    }
+
+    .playing-eq {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-left: 8px;
+    }
+
+    .liner-notes {
+      display: none;
+      padding: 22px 18px 24px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #222;
+    }
+
+    .liner-notes.visible {
+      display: block;
+    }
+
+    .liner-notes h3 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .liner-notes p {
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .credits-box {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .footer-strip {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 10px;
+      color: var(--muted);
+      background: #f2f1ec;
+    }
+  </style>
+</head>
+<body>
+  <div class="jewel-case">
+    <div class="top-header">
+      <span class="catalog-code">EO-1215 // STEREO</span>
+      <span>1ST MONTH EDITION</span>
+      <span class="sensho-badge">CD選書</span>
+    </div>
+
+    <div class="disc-stage">
+      <div class="cd-wrapper">
+        <div class="cd-disc" id="cdDisc">
+          <img src="CD front Only.png" alt="Apple CD Disc" class="apple-art" />
+          <div class="cd-hub-hole"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="now-playing">
+      <div class="track-kicker" id="trackKicker">TRACK 01 / 10</div>
+      <div class="track-title" id="trackTitle">I Love You Chelle</div>
+      <div class="track-artist" id="trackArtist">Elijah Osabel</div>
+
+      <div class="progress-area">
+        <input type="range" id="seekBar" value="0" min="0" max="100" step="0.1" />
+        <div class="time-row">
+          <span id="currentTime">0:00</span>
+          <span id="duration">0:00</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="ctrl-btn" id="prevBtn" aria-label="Previous Track">⏮</button>
+        <button class="ctrl-btn play-btn" id="playBtn" aria-label="Play or Pause">▶</button>
+        <button class="ctrl-btn" id="nextBtn" aria-label="Next Track">⏭</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabTracks">Tracklist (10)</button>
+      <button class="tab-btn" id="tabNotes">Liner Notes</button>
+    </div>
+
+    <ul class="tracklist" id="tracklist"></ul>
+
+    <div class="liner-notes" id="linerNotes">
+      <h3>Liner Notes</h3>
+      <p>To my baby, I love you forever and ever &lt;3</p>
+      <div class="credits-box">
+        MASTERED &amp; CURATED BY: ELIJAH OSABEL<br />
+        VOCAL STACKS (01, 02): RECORDED IN QUEZON CITY<br />
+        FORMAT: DIGITAL COMPACT DISC • STEREO
+      </div>
+    </div>
+
+    <div class="footer-strip">
+      <span>DISC 1 OF 1</span>
+      <span>JASRAC / PRIVATE PRESSING</span>
+    </div>
+  </div>
+
+  <audio id="audioPlayer" preload="metadata"></audio>
+
+  <script>
+    const tracks = [
+      { num: "01", title: "I Love You Chelle (Interlude)", artist: "Elijah Osabel", file: "Mp3/I love you.mp3" },
+      { num: "02", title: "I Only Have Eyes for You", artist: "Elijah Osabel", file: "Mp3/I only have eyes for you.mp3" },
+      { num: "03", title: "How Sweet It Is (To Be Loved by You)", artist: "James Taylor", file: "Mp3/How Sweet It Is (To Be Loved by You).mp3" },
+      { num: "04", title: "My Love", artist: "Paul McCartney & Wings", file: "Mp3/My Love.mp3" },
+      { num: "05", title: "Make It With You", artist: "Bread", file: "Mp3/Make It with You.mp3" },
+      { num: "06", title: "Water Color ('83 Version)", artist: "Eiichi Ohtaki", file: "Mp3/Water Color.mp3" },
+      { num: "07", title: "Fragile", artist: "Tatsuro Yamashita", file: "Mp3/Fragile.mp3" },
+      { num: "08", title: "Superstar Ng Buhay Ko", artist: "Cinderella", file: "Mp3/Superstar Ng Buhay Ko.mp3" },
+      { num: "09", title: "Pagsamo", artist: "Arthur Nery", file: "Mp3/Pagsamo.mp3" },
+      { num: "10", title: "Isa Lang", artist: "Arthur Nery", file: "Mp3/Isa_Lang.mp3" }
+    ];
+
+    const audio = document.getElementById("audioPlayer");
+    const cdDisc = document.getElementById("cdDisc");
+    const playBtn = document.getElementById("playBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const seekBar = document.getElementById("seekBar");
+    const currentTimeEl = document.getElementById("currentTime");
+    const durationEl = document.getElementById("duration");
+    const trackKickerEl = document.getElementById("trackKicker");
+    const trackTitleEl = document.getElementById("trackTitle");
+    const trackArtistEl = document.getElementById("trackArtist");
+    const tracklistEl = document.getElementById("tracklist");
+
+    let currentIndex = 0;
+
+    function formatTime(sec) {
+      if (!isFinite(sec)) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    function renderTracklist() {
+      tracklistEl.innerHTML = "";
+      tracks.forEach((t, idx) => {
+        const li = document.createElement("li");
+        li.className = "track-item" + (idx === currentIndex ? " active" : "");
+        li.innerHTML = `
+          <span class="track-num">${t.num}</span>
+          <div class="track-meta">
+            <div class="track-meta-title">${t.title}</div>
+            <div class="track-meta-artist">${t.artist}</div>
+          </div>
+          ${idx === currentIndex ? '<span class="playing-eq">DISC</span>' : ""}
+        `;
+        li.addEventListener("click", () => {
+          loadTrack(idx, true);
+        });
+        tracklistEl.appendChild(li);
+      });
+    }
+
+    function loadTrack(index, autoplay = false) {
+      currentIndex = index;
+      const track = tracks[currentIndex];
+      audio.src = encodeURI(track.file);
+      trackKickerEl.textContent = `TRACK ${track.num} / 10`;
+      trackTitleEl.textContent = track.title;
+      trackArtistEl.textContent = track.artist;
+      seekBar.value = 0;
+      currentTimeEl.textContent = "0:00";
+      durationEl.textContent = "0:00";
+      renderTracklist();
+
+      if ("mediaSession" in navigator) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: track.title,
+          artist: track.artist,
+          album: "1st Month hehe (CD選書)"
+        });
+      }
+
+      if (autoplay) {
+        audio.play().catch(() => {});
+      }
+    }
+
+    playBtn.addEventListener("click", () => {
+      if (audio.paused) {
+        audio.play();
+      } else {
+        audio.pause();
+      }
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (audio.currentTime > 3) {
+        audio.currentTime = 0;
+      } else {
+        const prev = (currentIndex - 1 + tracks.length) % tracks.length;
+        loadTrack(prev, true);
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      const next = (currentIndex + 1) % tracks.length;
+      loadTrack(next, true);
+    });
+
+    audio.addEventListener("play", () => {
+      playBtn.textContent = "❚❚";
+      cdDisc.classList.add("playing");
+    });
+
+    audio.addEventListener("pause", () => {
+      playBtn.textContent = "▶";
+      cdDisc.classList.remove("playing");
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      if (audio.duration) {
+        seekBar.value = (audio.currentTime / audio.duration) * 100;
+        currentTimeEl.textContent = formatTime(audio.currentTime);
+        durationEl.textContent = formatTime(audio.duration);
+      }
+    });
+
+    audio.addEventListener("ended", () => {
+      if (currentIndex < tracks.length - 1) {
+        loadTrack(currentIndex + 1, true);
+      } else {
+        playBtn.textContent = "▶";
+        cdDisc.classList.remove("playing");
+      }
+    });
+
+    seekBar.addEventListener("input", () => {
+      if (audio.duration) {
+        audio.currentTime = (seekBar.value / 100) * audio.duration;
+      }
+    });
+
+    if ("mediaSession" in navigator) {
+      navigator.mediaSession.setActionHandler("previoustrack", () => prevBtn.click());
+      navigator.mediaSession.setActionHandler("nexttrack", () => nextBtn.click());
+    }
+
+    const tabTracks = document.getElementById("tabTracks");
+    const tabNotes = document.getElementById("tabNotes");
+    const linerNotes = document.getElementById("linerNotes");
+
+    tabTracks.addEventListener("click", () => {
+      tabTracks.classList.add("active");
+      tabNotes.classList.remove("active");
+      tracklistEl.style.display = "block";
+      linerNotes.classList.remove("visible");
+    });
+
+    tabNotes.addEventListener("click", () => {
+      tabNotes.classList.add("active");
+      tabTracks.classList.remove("active");
+      tracklistEl.style.display = "none";
+      linerNotes.classList.add("visible");
+    });
+
+    loadTrack(0, false);
+  </script>
+</body>
+</html>
