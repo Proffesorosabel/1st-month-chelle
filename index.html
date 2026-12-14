@@ -1,11 +1,24 @@
+Yes—you can add a smooth 1-second volume fade-in when a song starts or resumes, and a 1-second fade-out when you pause, skip, or when a song approaches its end.
+
+### Important Note for Mobile (iPhone/iPad)
+
+On desktop browsers and Android, adjusting `audio.volume` smoothly creates a true 1-second fade. On iOS Safari (iPhone/iPad), Apple locks `audio.volume` to hardware volume buttons, so the code below automatically detects if the browser allows volume fading—if it does, it fades smoothly over 1 second; if it's an iPhone, it plays/pauses cleanly without breaking anything.
+
+### Complete Copy-Paste `index.html` (With 1-Second Fade In & Out)
+
+1. Open **`index.html`** in your `1st-month-chelle` GitHub repository and click the **pencil icon (Edit this file)**.
+2. Press **`Ctrl + A`** to select everything, paste the complete code below, and click **Commit changes**.
+3. Wait ~60 seconds for the green checkmark in **Actions**, then hard-refresh (`Ctrl + Shift + R`) `[https://proffesorosabel.github.io/1st-month-chelle/](https://proffesorosabel.github.io/1st-month-chelle/)`.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>1st Month hehe — Elijah Osabel (for my Love)</title>
+  <title>1st Month hehe — Elijah Osabel (CD for my Love)</title>
   <style>
-:root {
+    :root {
       --bg: #e81c2e;
       --paper: #f7f6f2;
       --ink: #141414;
@@ -20,7 +33,7 @@
       padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
-    
+
     body {
       background: var(--bg);
       color: var(--ink);
@@ -35,10 +48,10 @@
       width: 100%;
       max-width: 440px;
       background: var(--paper);
-      border: 1.5px solid #b5b3aa;
+      border: 1.5px solid #9e121e;
       border-radius: 6px;
       box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.12),
+        0 18px 40px rgba(0, 0, 0, 0.25),
         inset 0 1px 0 rgba(255, 255, 255, 0.9);
       overflow: hidden;
       position: relative;
@@ -438,7 +451,7 @@
   <audio id="audioPlayer" preload="metadata"></audio>
 
   <script>
-const tracks = [
+    const tracks = [
       { num: "01", title: "I Love You Chelle (Interlude)", artist: "Elijah Osabel", files: ["Mp3/I love you.mp3", "I love you.mp3"] },
       { num: "02", title: "I Only Have Eyes for You", artist: "Elijah Osabel", files: ["Mp3/I only have eyes for you (Export w Vocal).mp3", "I only have eyes for you (Export w Vocal).mp3", "Mp3/I only have eyes for you.mp3"] },
       { num: "03", title: "How Sweet It Is (To Be Loved by You)", artist: "James Taylor", files: ["Mp3/How Sweet It Is (To Be Loved_by You).mp3", "How Sweet It Is (To Be Loved_by You).mp3", "Mp3/How Sweet It Is (To Be Loved by You).mp3"] },
@@ -467,6 +480,91 @@ const tracks = [
     let currentIndex = 0;
     let fileTryIndex = 0;
     let wantAutoplay = false;
+    let fadeTimer = null;
+    let isTransitioning = false;
+    const FADE_DURATION = 1000; // 1 second fade in & out
+
+    function fadeVolume(targetVol, duration, onComplete) {
+      if (fadeTimer) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+      }
+
+      const startVol = audio.volume;
+      const diff = targetVol - startVol;
+
+      if (Math.abs(diff) < 0.01 || duration <= 0) {
+        audio.volume = targetVol;
+        if (onComplete) onComplete();
+        return;
+      }
+
+      const steps = 25;
+      const stepTime = duration / steps;
+      let currentStep = 0;
+
+      fadeTimer = setInterval(() => {
+        currentStep++;
+        const progress = currentStep / steps;
+        // Smooth ease curve
+        const eased = progress < 0.5
+          ? 2 * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+        const nextVol = Math.max(0, Math.min(1, startVol + diff * eased));
+        audio.volume = nextVol;
+
+        // If browser locks volume (e.g., iOS), finish immediately
+        if (currentStep === 1 && Math.abs(audio.volume - startVol) < 0.001) {
+          clearInterval(fadeTimer);
+          fadeTimer = null;
+          if (onComplete) onComplete();
+          return;
+        }
+
+        if (currentStep >= steps) {
+          clearInterval(fadeTimer);
+          fadeTimer = null;
+          audio.volume = targetVol;
+          if (onComplete) onComplete();
+        }
+      }, stepTime);
+    }
+
+    function playWithFade() {
+      isTransitioning = false;
+      audio.volume = 0;
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => fadeVolume(1, FADE_DURATION))
+          .catch(() => { audio.volume = 1; });
+      } else {
+        fadeVolume(1, FADE_DURATION);
+      }
+    }
+
+    function pauseWithFade() {
+      if (audio.paused || isTransitioning) return;
+      isTransitioning = true;
+      fadeVolume(0, FADE_DURATION, () => {
+        audio.pause();
+        audio.volume = 1;
+        isTransitioning = false;
+      });
+    }
+
+    function switchTrackWithFade(nextIdx, autoplay = true) {
+      if (!audio.paused && autoplay && !isTransitioning) {
+        isTransitioning = true;
+        fadeVolume(0, FADE_DURATION, () => {
+          isTransitioning = false;
+          loadTrack(nextIdx, true);
+        });
+      } else {
+        isTransitioning = false;
+        loadTrack(nextIdx, autoplay);
+      }
+    }
 
     function formatTime(sec) {
       if (!isFinite(sec)) return "0:00";
@@ -489,13 +587,18 @@ const tracks = [
           ${idx === currentIndex ? '<span class="playing-eq">DISC</span>' : ""}
         `;
         li.addEventListener("click", () => {
-          loadTrack(idx, true);
+          switchTrackWithFade(idx, true);
         });
         tracklistEl.appendChild(li);
       });
     }
 
     function loadTrack(index, autoplay = false) {
+      if (fadeTimer) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+      }
+      isTransitioning = false;
       currentIndex = index;
       fileTryIndex = 0;
       wantAutoplay = autoplay;
@@ -518,7 +621,9 @@ const tracks = [
       }
 
       if (autoplay) {
-        audio.play().catch(() => {});
+        playWithFade();
+      } else {
+        audio.volume = 1;
       }
     }
 
@@ -528,7 +633,7 @@ const tracks = [
         fileTryIndex++;
         audio.src = encodeURI(track.files[fileTryIndex]);
         if (wantAutoplay) {
-          audio.play().catch(() => {});
+          playWithFade();
         }
       }
     });
@@ -536,10 +641,10 @@ const tracks = [
     playBtn.addEventListener("click", () => {
       if (audio.paused) {
         wantAutoplay = true;
-        audio.play();
+        playWithFade();
       } else {
         wantAutoplay = false;
-        audio.pause();
+        pauseWithFade();
       }
     });
 
@@ -548,13 +653,13 @@ const tracks = [
         audio.currentTime = 0;
       } else {
         const prev = (currentIndex - 1 + tracks.length) % tracks.length;
-        loadTrack(prev, true);
+        switchTrackWithFade(prev, true);
       }
     });
 
     nextBtn.addEventListener("click", () => {
       const next = (currentIndex + 1) % tracks.length;
-      loadTrack(next, true);
+      switchTrackWithFade(next, true);
     });
 
     audio.addEventListener("play", () => {
@@ -572,13 +677,22 @@ const tracks = [
         seekBar.value = (audio.currentTime / audio.duration) * 100;
         currentTimeEl.textContent = formatTime(audio.currentTime);
         durationEl.textContent = formatTime(audio.duration);
+
+        // Smooth 1-second fade out right before the song ends
+        const remaining = audio.duration - audio.currentTime;
+        if (!audio.paused && !isTransitioning && remaining <= 1.05 && remaining > 0) {
+          isTransitioning = true;
+          fadeVolume(0, remaining * 1000);
+        }
       }
     });
 
     audio.addEventListener("ended", () => {
+      isTransitioning = false;
       if (currentIndex < tracks.length - 1) {
         loadTrack(currentIndex + 1, true);
       } else {
+        audio.volume = 1;
         playBtn.textContent = "▶";
         cdDisc.classList.remove("playing");
       }
@@ -587,6 +701,10 @@ const tracks = [
     seekBar.addEventListener("input", () => {
       if (audio.duration) {
         audio.currentTime = (seekBar.value / 100) * audio.duration;
+        if (!audio.paused && audio.duration - audio.currentTime > 1.1) {
+          isTransitioning = false;
+          audio.volume = 1;
+        }
       }
     });
 
@@ -617,3 +735,5 @@ const tracks = [
   </script>
 </body>
 </html>
+
+```
